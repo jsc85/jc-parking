@@ -1,0 +1,7 @@
+<script>
+/* Jersey City parking cards: lets each embedded card set its own height. Paste once into Ghost: Settings > Code injection > Site footer. */
+window.addEventListener('message', function (e) {
+  var d = e.data; if (!d || d.type !== 'jc-embed-height') return;
+  document.querySelectorAll('iframe[data-jc-embed]').forEach(function (f) { if (f.contentWindow === e.source) f.style.height = d.height + 'px'; });
+});
+</script>
