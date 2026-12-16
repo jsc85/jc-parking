@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jersey City Parking Enforcement: By the Numbers (preview)</title>
+<style>
+body{margin:0;background:#fff;color:#15171a;font:19px/1.65 Georgia,"Times New Roman",serif}
+.wrap{max-width:720px;margin:0 auto;padding:40px 20px 80px}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.2;color:#15171a}
+h1{font-size:40px;margin:0 0 12px} h2{font-size:28px;margin:48px 0 12px} a{color:#15171a}
+.by{font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px;color:#555;margin:0}
+.bar{font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-size:13px;background:#fff6d6;border:1px solid #e8d48a;padding:8px 12px;border-radius:6px;margin-bottom:28px}
+.missing{font-family:sans-serif;background:#fde8e8;border:1px dashed #d33;padding:16px;margin:24px 0}
+</style></head><body><div class="wrap">
+<div class="bar">Preview only: the draft as it would appear in a post, with the live cards from jsc85.github.io/jc-parking embedded at each marker.</div>
+<h1>Jersey City Parking Enforcement: By the Numbers</h1>
+<p class="by">Analyzed by Jonathan Schwedel</p>
+<p class="by">OPRA request by Jordan Leahy</p>
+<h2>Introduction</h2>
+<p>Parking enforcement in Jersey City is handled in two primary ways.
+Requestors can either use the Word on the Street app (WOTS), or call
+parking enforcement, where the central dispatch will assign the
+requests. This project is an analysis of all WOTS and central dispatch
+requests from 2017 to the middle of October 2026, when the raw
+enforcement data was delivered by the city via an OPRA request. Safe
+Streets advocates have long theorized and debated the level of
+enforcement on illegal parking requests by the city. Now, we at least
+have some hard data to separate fact from fiction.</p>
+<h2>Section I - Response Times</h2>
+<p>The overall ticket rate for app and dispatch is 47%, with the latter
+having a considerably higher likelihood of success. More than half of
+complaints either have no action taken, or are marked as no longer being
+issues.</p>
+<iframe src="https://jsc85.github.io/jc-parking/?card=outcome" style="width:100%;border:0;display:block;margin:28px 0" loading="lazy" title="What happens after a resolved complaint" data-jc-embed></iframe>
+<p>The data shows a considerably uptick in time for tickets to be
+assigned.</p>
+<iframe src="https://jsc85.github.io/jc-parking/?card=wait" style="width:100%;border:0;display:block;margin:28px 0" loading="lazy" title="Waiting for an officer" data-jc-embed></iframe>
+<p>This is critical, because evidence shows that the key inflection
+point is between 20-30 minutes. After that, the odds of a summons being
+issued fall dramatically. With over 20+ min of additional padding being
+added, a lot more enforcement starts to fall through the cracks.</p>
+<iframe src="https://jsc85.github.io/jc-parking/?card=waitout" style="width:100%;border:0;display:block;margin:28px 0" loading="lazy" title="The longer the wait, the fewer the tickets" data-jc-embed></iframe>
+<h2>Section II - Enforcement</h2>
+<p>Unfortunately, we see that enforcement in general has gotten far
+worse over the past two years.</p>
+<iframe src="https://jsc85.github.io/jc-parking/?card=trend" style="width:100%;border:0;display:block;margin:28px 0" loading="lazy" title="Enforcement over time" data-jc-embed></iframe>
+<p>Much of this has been driven by ending Sunday enforcement.</p>
+<iframe src="https://jsc85.github.io/jc-parking/?card=sundayyears" style="width:100%;border:0;display:block;margin:28px 0" loading="lazy" title="Sunday summons rate, year by year" data-jc-embed></iframe>
+<p>This is coupled with a few other discouraging recent trends.
+Overnight enforcement has dropped dramatically over the past few
+years.</p>
+<iframe src="https://jsc85.github.io/jc-parking/?card=hour" style="width:100%;border:0;display:block;margin:28px 0" loading="lazy" title="Summons rate by time of day" data-jc-embed></iframe>
+<p>Public holiday enforcement largely stopped in 2020.</p>
+<iframe src="https://jsc85.github.io/jc-parking/?card=holiday" style="width:100%;border:0;display:block;margin:28px 0" loading="lazy" title="Holidays" data-jc-embed></iframe>
+<p>The shift to digital parking enforcement has not gone well, with a
+near collapse in enforcement over the past five years</p>
+<iframe src="https://jsc85.github.io/jc-parking/?card=permit" style="width:100%;border:0;display:block;margin:28px 0" loading="lazy" title="Permit parking" data-jc-embed></iframe>
+<h2>Section III - Geography</h2>
+<p>Complaints are the least likely to lead to a ticket in Ward E, which
+is being driven by a huge disparity between app and dispatch. The latter
+is almost even, but as anyone who has tried to visit a downtown cafe can
+attest, parking enforcement has little interest in issuing summonses
+requested by app users.</p>
+<iframe src="https://jsc85.github.io/jc-parking/?card=nbhd" style="width:100%;border:0;display:block;margin:28px 0" loading="lazy" title="Summons rate by neighborhood" data-jc-embed></iframe>
+<p>A lot of this is driven by the types of complaints being submitted of
+course. Parking enforcement is far more likely to respond to a driveway
+being blocked than “other illegal parking” (which evidence in the
+appendix shows, often tends to be blocking a bus stop or bike lane, or
+being too close to a corner.)</p>
+<iframe src="https://jsc85.github.io/jc-parking/?card=wardtypes" style="width:100%;border:0;display:block;margin:28px 0" loading="lazy" title="What each ward reports" data-jc-embed></iframe>
+<p>Similarly, looking at the violations broken out by ward is a useful
+glimpse into how certain types of violations are or are not taken
+seriously.</p>
+<iframe src="https://jsc85.github.io/jc-parking/?card=typewards" style="width:100%;border:0;display:block;margin:28px 0" loading="lazy" title="Each complaint type, ward by ward" data-jc-embed></iframe>
+<p>There is an extremely dedicated reporter on New York Ave who
+continually submits permit parking violations, which are usually
+ignored. Filtering this bubble chart to app only shows two other
+hotspots - Franklin St has the same spike in permit parking complaints,
+and Romaine Ave is a hotspot for blocked driveway complaints.</p>
+<iframe src="https://jsc85.github.io/jc-parking/?card=hotspot" style="width:100%;border:0;display:block;margin:28px 0" loading="lazy" title="Complaint hotspots vs. enforcement" data-jc-embed></iframe>
+<h2>Section IV - Methodology</h2>
+<iframe src="https://jsc85.github.io/jc-parking/?card=appendix-a" style="width:100%;border:0;display:block;margin:28px 0" loading="lazy" title="Appendix A: Methodology" data-jc-embed></iframe>
+<h2>Section V - We Also Learned</h2>
+<p>Before the OPRA request came through, a few Safe Streets JC members
+developed <a href="https://wots.hackjc.org/"><u>WOTS++</u></a> - a way
+for users to voluntarily upload their submitted reports from the WOTS
+app. This has a few critical differences from what the city ultimately
+gave us via OPRA.</p>
+<ul>
+<li><blockquote>
+<p>It lists the parking enforcement officer, which was not present in
+the OPRA data.</p>
+</blockquote></li>
+<li><blockquote>
+<p>If the user attached a photo, WOTS++ was able to include it, which is
+useful for highlighting/sharing especially egregious violations, or to
+prove false certain claims like when enforcement tries to claim that no
+laws were broken.</p>
+</blockquote></li>
+<li><blockquote>
+<p>Reporter-submitted comments</p>
+</blockquote></li>
+<li><blockquote>
+<p>Most interestingly, it also includes comments from parking
+enforcement.</p>
+</blockquote></li>
+</ul>
+<p>These include comments like they do not work overnight or on
+Sundays.</p>
+<iframe src="https://jsc85.github.io/jc-parking/?card=appendix-b" style="width:100%;border:0;display:block;margin:28px 0" loading="lazy" title="Appendix B: Report taken" data-jc-embed></iframe>
+<p>However, most interesting is how enforcement notes make clear some of
+the unwritten rules of enforcement that are not directly written into
+our city ordinances.</p>
+<iframe src="https://jsc85.github.io/jc-parking/?card=appendix-c" style="width:100%;border:0;display:block;margin:28px 0" loading="lazy" title="Appendix C: Notes on the data" data-jc-embed></iframe>
+
+</div>
+<script>window.addEventListener('message',function(e){var d=e.data;if(!d||d.type!=='jc-embed-height')return;document.querySelectorAll('iframe[data-jc-embed]').forEach(function(f){if(f.contentWindow===e.source)f.style.height=d.height+'px';});});</script>
+</body></html>
