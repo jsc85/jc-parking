@@ -42,6 +42,8 @@ Keep `data-jc-embed` in the tag; the auto-height script looks for it. Each card 
 | `typewards` | Each complaint type, ward by ward |
 | `nbhd` | Summons rate by neighborhood |
 | `hotspot` | Complaint hotspots vs. enforcement |
+| `wardmonth` | Summons rate by ward, month by month |
+| `wardhour` | Summons rate by time of day, by ward |
 | `reporters` | A few blocks, a lot of complaints |
 | `time` | Time to respond |
 | `timedist` | Time from complaint to a response |
