@@ -34,6 +34,7 @@ Keep `data-jc-embed` in the tag; the auto-height script looks for it. Each card 
 | `hero` | When a complaint is resolved… |
 | `outcome` | What happens after a resolved complaint |
 | `trend` | Enforcement over time |
+| `perday` | Summonses per day |
 | `bytype` | Summons rate by what was reported |
 | `crosswalk` | Blocking a crosswalk |
 | `permit` | Permit parking |
@@ -58,3 +59,6 @@ Keep `data-jc-embed` in the tag; the auto-height script looks for it. Each card 
 | `appendix-b` | Appendix B: “Condition confirmed, report taken” |
 | `appendix-c` | Appendix C: Notes on the data |
 | `appendix-d` | Appendix D: What the app shows that the city's records don't |
+
+## Source files
+The data and code behind the cards are in [`source/`](source/).

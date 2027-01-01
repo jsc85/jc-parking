@@ -1,0 +1,7 @@
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1100,height:900}});const e=[];p.on('pageerror',x=>e.push(String(x)));const f='file://'+process.argv[2];await p.goto(f);await p.waitForTimeout(800);
+console.log(await p.$$eval('section.card',c=>c.map(x=>x.dataset.card).join(' ')));
+const T=()=>p.$eval('#card-nbhd',c=>[c.querySelector('.kicker').textContent,c.querySelector('.subhead').textContent,c.querySelector('.context').textContent.slice(0,150),c.querySelector('.foot-t').textContent,c.querySelector('.yf-reset').hidden].join(' || '));
+console.log(await T());for(const v of ['mid','late','early']){await p.selectOption('#card-nbhd .yf-td',v);console.log(await T());if(v=='mid')await p.locator('#card-nbhd').screenshot({path:'./wc.png'});}
+await p.selectOption('#card-nbhd .yf-td','mid');await p.click('#card-nbhd .nb-tog button:nth-child(2)');console.log(await T());await p.click('#card-nbhd .yf-reset');console.log(await T(),e);
+const h={};for(const w of [390,720]){const m=await b.newPage({viewport:{width:w,height:800}});for(const c of ['nbhd','wardmonth','wardhour']){await m.goto(f+'?card='+c);await m.waitForTimeout(900);(h[c]=h[c]||{})[w]=await m.evaluate(()=>document.documentElement.scrollHeight);}}
+console.log(JSON.stringify(h));const j=JSON.parse(fs.readFileSync('story/heights.json'));Object.assign(j,h);fs.writeFileSync('story/heights.json',JSON.stringify(j));await b.close();})();

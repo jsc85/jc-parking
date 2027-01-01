@@ -1,0 +1,8 @@
+step,complaints
+Complaints in the OPRA release,316350
+Test records removed (DEMO codes),3
+"Canceled by the complainant, or by dispatch (app complaints the city canceled with no response are kept)",31800
+Still open,969
+"Likely duplicates removed (app complaints only: same block and type within 20 seconds)",12217
+"Quality-of-life and safety complaints removed (noise, loitering, disputes and similar)",9989
+Vehicle complaints analyzed,261372

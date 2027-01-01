@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const e=[];const f='file://'+process.argv[2];const p=await b.newPage({viewport:{width:1100,height:900}});p.on('pageerror',x=>e.push(String(x)));await p.goto(f);await p.waitForTimeout(800);
+const T=()=>p.$eval('#card-perday',c=>[c.querySelector('.kicker').textContent,c.querySelector('.subhead').textContent,c.querySelector('.context').textContent.slice(0,260),'resetHidden '+c.querySelector('.yf-reset').hidden].join(' || '));
+console.log(await T());await p.locator('#card-perday').screenshot({path:'w1.png'});
+await p.selectOption('#card-perday .yf-from','2025');console.log(await T());await p.selectOption('#card-perday .yf-to','2025');console.log(await T());await p.locator('#card-perday').screenshot({path:'w2.png'});await p.selectOption('#card-perday .yf-from','2017');console.log(await T());
+for(const w of [390,720]){const m=await b.newPage({viewport:{width:w,height:800}});await m.goto(f+'?card=perday');await m.waitForTimeout(600);console.log(w,await m.evaluate(()=>[document.documentElement.scrollWidth,document.documentElement.scrollHeight]));await m.screenshot({path:'m'+w+'.png',fullPage:true});}
+console.log(e);await b.close();})();

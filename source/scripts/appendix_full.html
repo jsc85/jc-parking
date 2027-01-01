@@ -1,0 +1,69 @@
+  <div class="draft-head sec-head"><span class="sec-n">APPENDIX</span><h2>How this was built</h2><p>Methodology, notes on the data, and what the city's records leave out. Items labeled <span class="nr">App data · not representative</span> come from complaint data pulled directly from the app by a small group of residents. They are not a representative sample of all complaints and are shown only as examples.</p></div>
+  <section class="appx">
+    <span class="appx-k">Appendix A</span>
+    <h3>Methodology</h3>
+    <ul>
+      <li><strong>Source.</strong> Every WOTS complaint Jersey City released under OPRA: 316,350 complaints, August 2017 to October 2026. Removed: 3 test records, 31,800 canceled complaints, 969 still open, 12,217 likely duplicates, and 9,989 quality-of-life and safety complaints (noise, loitering and similar). That leaves <strong>261,372 vehicle complaints</strong>. Canceled complaints are left out, except app complaints the city canceled without answering (see Outcomes). 2017 and 2026 are partial years.</li>
+      <li><strong>Duplicates.</strong> An app complaint counts as a duplicate when it's on the same block and of the same type as the app complaint before it and filed within 20 seconds, chained. Checked against complaint data pulled directly from the app, this catches 95% of real double submissions and wrongly merges 5% of separate cars. <span class="nr">App data · not representative</span> Phone (dispatch) complaints are never merged: their back-to-back entries arrive 3–20 seconds apart, like separate calls, while 94% of app duplicates arrive within a second.</li>
+      <li><strong>Outcomes.</strong> Each closing code is grouped four ways. <em>Summons</em>: “summons issued,” plus “other illegal conduct noted” (a citation for a different violation). <em>Gone on arrival / failure to arrive</em>: “gone on arrival” and “condition unconfirmed,” plus app complaints the city canceled with no matching complaint (same block and type, resolved or open, within an hour) — 39 complaints, all from September 2026 on. City cancellations that do have a match are treated as duplicate cleanup and left out, as are phone complaints canceled by dispatch, since callers can only cancel through a dispatcher. <em>Confirmed, other action / refusing</em>: report taken, warning, verbal warning, or no illegal conduct. <em>Outcome lost</em>: 579 closures the city says it lost in a November 6, 2025 data incident. Summons rates use resolved complaints; the 2025 “report taken” relabeling (Appendix B) affects only the split between the last three groups.</li>
+      <li><strong>Timing.</strong> Response time runs from received to closed; officer wait from received to assigned. Closings stamped before the complaint arrived are treated as unknown. Sunday means filed on a Sunday; overnight means filed 10 PM–5 AM, Monday to Saturday. Holidays are New Year's Day, Memorial Day, July 4, Labor Day, Thanksgiving and Christmas.</li>
+      <li><strong>Location.</strong> The city gives only a street block (“100 block of …”). Blocks were geocoded from a block list reviewed by hand (precision of 200 m or better). County routes were translated (CR 625 = Bergen Ave, CR 646 = St. Pauls Ave, CR 715 = Astor Place), and GPS points from app data were used for single-report and coordinate-labeled blocks. <span class="nr">App data · not representative</span></li>
+      <li><strong>Wards and neighborhoods.</strong> Each block gets the ward holding at least 70% of its tax lots, with manual fixes for blocks split between wards. That agrees with app GPS points 98.6% of the time <span class="nr">App data · not representative</span>; blocks with no clear ward are left out of ward cards but kept on maps. Neighborhoods come from placing each block's geocoded point inside the neighborhood outlines (94% of complaints placed). Per-resident rates use the 2020 Census count, moving in a straight line to the mid-2026 estimate.</li>
+      <li><strong>Hotspots.</strong> Blocks are grouped into 175 m squares, drawn as bubbles when a group has at least 800 complaints across all years (scaled down for shorter periods), and spaced apart so none overlap.</li>
+    </ul>
+  </section>
+  <section class="appx">
+    <span class="appx-k">Appendix B</span>
+    <h3>“Condition confirmed, report taken” often means no one went</h3>
+    <p>The city's code for “an officer found the violation and took a report instead of writing a ticket” is now used for complaints nobody went to see.</p>
+    <ul>
+      <li><strong>Sundays:</strong> since 2025, 62% of Sunday complaints were closed with this code. Most were closed Monday between 6 and 9 AM, about 19 hours after they came in, a median of <strong>6 seconds</strong> after being assigned. In 2024 the same Monday-morning closings were mostly logged as “gone on arrival”; in 2022–2023, Sunday complaints were ticketed 55% of the time, the same day.</li>
+      <li><strong>Overnight:</strong> since 2025, 43% of complaints filed 10 PM–5 AM were closed this way, mostly between 5 and 10 AM. The time from assignment to closing fell from about 11 minutes to about 20 seconds.</li>
+      <li><strong>Officers' notes say so.</strong> On complaints closed with this code: <em>“Sorry We dont work overnight”</em>, <em>“sorry dont work Sunday or Overnight.”</em>, <em>“complaint from 17 hours”</em>, <em>“complaint from yesterday.”</em> <span class="nr">App data · not representative</span></li>
+      <li><strong>What residents were told.</strong> Each closing code sends one fixed message, as seen in app data. <span class="nr">App data · not representative</span> Since 2025, <strong>3,353 complaints</strong> citywide were closed this way the next day, under a minute after assignment, and every one of those residents was told: <em>“We were able to confirm your issue and as a result we will be filing a police report. Police reports are generally available within 24–48 hours.”</em> Before 2024 it was about 20 a year.</li>
+      <li><strong>Effect on the cards:</strong> the code moves these complaints out of “gone on arrival / failure to arrive” and into “confirmed, other action / refusing.” Cards that count only tickets aren't affected.</li>
+    </ul>
+  </section>
+  <section class="appx">
+    <span class="appx-k">Appendix C</span>
+    <h3>Notes on the data</h3>
+    <h4>The city has started canceling app complaints</h4>
+    <ul><li>Until September 2026, the city never canceled a complaint filed in the app; only the residents who filed them did. In September and early October 2026 it canceled 344. Most (83%) had a matching complaint on the same block and type within an hour, so they look like duplicate cleanup. <strong>59 had no match</strong>: they had waited a median of about 3¾ hours and were canceled without a response. These are now counted as failures to respond (39 distinct complaints once double submissions are merged). The city's release ends in early October 2026, so newer records would show whether the practice is growing.</li></ul>
+    <h4>Warnings told as “not illegal” <span class="nr">App data · not representative</span></h4>
+    <ul><li>6,799 complaints were coded “verbal warning issued.” The message those residents received: <em>“it is not illegal under city, state or federal laws. However, verbal warnings were issued for other illegal behavior.”</em></li></ul>
+    <h4>Rules officers cite that the city doesn't publish <span class="nr">App data · not representative</span></h4>
+    <ul>
+      <li><strong>No second ticket within two hours:</strong> <em>“summons was issued already hour ago it has to be 2 hours after for us to issue summons.”</em></li>
+      <li><strong>Private property is police-only,</strong> even for crosswalk and hydrant complaints: <em>“we don't have right to ticket private property only PD do it,”</em> <em>“private property police officer ticket only.”</em></li>
+      <li><strong>Police cars aren't ticketed:</strong> <em>“we don't enforced police vehicle,”</em> <em>“is police care [car] can't ticket.”</em></li>
+      <li><strong>No sign, no ticket:</strong> <em>“can't enforce no signs that say no parking anytime or loading zone sign or yellow lines to enforce,”</em> <em>“the sign is incorrect need to fixed to can ticket,”</em> <em>“signs not property posted correctly and signs was knocked down.”</em></li>
+      <li><strong>A missing plate can mean no ticket.</strong> One officer gave it as the reason: <em>“license plate not on car can't ticket.”</em></li>
+      <li><strong>Some complaints are sent elsewhere:</strong> <em>“we dont handle that call the non emergency number and tell pd,”</em> <em>“only police can ticket he park inside yr driveway.”</em></li>
+      <li><strong>Old complaints are closed as gone:</strong> <em>“complaint was put in more then 24 hours ago,”</em> <em>“Complaint was put in 40 hours ago.”</em></li>
+    </ul>
+    <h4>What “other illegal parking” can include <span class="nr">App data · not representative</span></h4>
+    <ul><li>The city files many different violations under one catch-all, “other illegal parking,” and its records don't break it down. Comments that residents attached to their own reports, in complaint data pulled directly from the app, give examples of what it covers: cars parked too close to a corner, on the sidewalk, in a bus stop, in a bus lane, in a bike lane, in a loading zone, or next to a “no parking” or “no standing” sign. These come from a small group of residents and are <strong>not a representative sample</strong>: they are examples only, and can't show how often each happens or how each is enforced.</li></ul>
+    <h4>Smaller findings</h4>
+    <ul>
+      <li><strong>Residents in the app data are treated about like everyone else.</strong> <span class="nr">App data · not representative</span> On the same block, complaint type and week, their complaints were ticketed 33% of the time against 30% for other residents, with a median wait of 45 minutes against 55.</li>
+      <li><strong>Phone complaints are residents calling in.</strong> Dispatch entries behave like resident complaints (27% gone on arrival, 29-minute median, 47% blocked driveways), and in app data, residents who called wrote “my comments given to dispatcher [name].” <span class="nr">App data · not representative</span></li>
+      <li><strong>Photos don't change the odds:</strong> <span class="nr">App data · not representative</span> about 4 points fewer tickets with a photo, for the same type and year.</li>
+      <li><strong>The city's block locations are accurate:</strong> <span class="nr">App data · not representative</span> a median 85 m from app GPS points; only 4% more than 300 m off.</li>
+      <li><strong>Who cancels:</strong> residents cancel only their own app complaints (16,892 vehicle complaints). Officers or dispatch canceled 11,627 phone-entered complaints since 2018, many likely at the caller's request, since callers can only cancel through a dispatcher. Until September 2026 the city never canceled an app complaint; since then it has canceled 344 (see above).</li>
+    </ul>
+  </section>
+  <section class="appx">
+    <span class="appx-k">Appendix D</span>
+    <h3>What the app shows that the city's records don't</h3>
+    <p>Complaint data pulled directly from the app, for the residents who exported it, includes details the city's OPRA release leaves out. None of it exists for the rest of the city's complaints. <span class="nr">App data · not representative</span></p>
+    <ul>
+      <li><strong>Officers.</strong> The name and badge of the officer who closed each complaint. The city's release has no officer field, so enforcement can't be compared by officer anywhere else.</li>
+      <li><strong>Officers' notes.</strong> What officers wrote back to the resident when closing a complaint (the quotes in Appendices B and C).</li>
+      <li><strong>Images.</strong> Residents' photos of the violation. The city's release has no images at all.</li>
+      <li><strong>Precise location.</strong> The street address or GPS point of each complaint. The city's release gives only the block (“100 block of …”), with no corner or side of the street.</li>
+      <li><strong>Residents' descriptions.</strong> What residents wrote about the problem, which is how “other illegal parking” splits into bus lanes, bike lanes, sidewalks and corners.</li>
+      <li><strong>Who complained.</strong> Each report is tied to an account, so repeat reporters can be identified. The city's release has no complainant ID, so blocks like the 100 block of New York Avenue can only be inferred from patterns.</li>
+      <li><strong>Joint reports.</strong> How many people reported the same car (2–3 people on about 2% of the app reports reviewed), which the city's release records as a single complaint.</li>
+      <li><strong>Residents' ratings.</strong> Star ratings and thanks for each closed complaint.</li>
+    </ul>
+  </section>

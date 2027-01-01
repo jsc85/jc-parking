@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jersey City parking enforcement — the numbers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asphalt:#1B1D1E;
+    --curb:#26292B;
+    --paint:#F2B705;      /* road-marking yellow */
+    --white:#F4F1E8;      /* traffic white */
+    --hazard:#E23A2E;     /* enforcement red, used sparingly */
+    --concrete:#9598A0;
+    --hairline:#3A3E41;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  *,*::before,*::after{box-sizing:inherit}
+  html{scroll-padding-top:env(safe-area-inset-top,0px)}
+  body{
+    margin:0;background:var(--asphalt);color:var(--white);
+    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.4;
+  }
+  .anton{font-family:Anton,Inter,sans-serif;font-weight:400;letter-spacing:.01em}
+
+  /* page chrome */
+  .page-head{max-width:1080px;margin:0 auto;padding:40px 24px 8px}
+  .page-head h1{font-family:Anton,sans-serif;font-size:clamp(28px,5vw,44px);line-height:1.02;margin:0 0 10px;color:var(--white)}
+  .page-head p{color:var(--concrete);max-width:60ch;margin:0;font-size:15px}
+  .page-head .rule{height:6px;width:120px;margin:18px 0 0;
+    background:repeating-linear-gradient(90deg,var(--paint) 0 16px,transparent 16px 26px)}
+
+  .gallery{max-width:1080px;margin:0 auto;padding:28px 24px 72px;display:flex;flex-direction:column;gap:40px}
+  .cap{color:var(--concrete);font-size:13px;margin:-24px 0 0}
+
+  /* generic card */
+  .card{position:relative;width:100%;max-width:1080px;border-radius:18px;overflow:hidden;
+    aspect-ratio:auto;display:flex;flex-direction:column;justify-content:space-between}
+  .card .pad{padding:56px 56px 26px}
+  .card .foot{padding:16px 56px 26px;font-size:14px;color:var(--concrete);
+    border-top:1px solid var(--hairline);display:flex;align-items:center;gap:12px}
+  .card .foot .badge{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--white)}
+  .kicker{font-size:16px;font-weight:600;color:var(--paint);margin:0 0 18px}
+  .stat{font-family:Anton,sans-serif;line-height:.86;margin:0}
+  .subhead{font-size:clamp(20px,2.6vw,30px);font-weight:700;line-height:1.15;margin:18px 0 0;max-width:22ch}
+  .context{font-size:16px;color:var(--concrete);margin:14px 0 0;max-width:52ch}
+  .context strong{color:var(--white);font-weight:700}
+
+  /* dark card on asphalt */
+  .card.dark{background:var(--asphalt);border:1px solid var(--hairline)}
+  .card.dark .stat{color:var(--paint)}
+  .card.dark .stat.hazard{color:var(--hazard)}
+
+  /* solid yellow card */
+  .card.solid{background:var(--paint);color:var(--asphalt)}
+  .card.solid .kicker{color:#6b5202}
+  .card.solid .stat{color:var(--asphalt)}
+  .card.solid .subhead{color:var(--asphalt)}
+  .card.solid .context{color:#4b3d08}.card.solid .context strong{color:var(--asphalt)}
+  .card.solid .foot{color:#5a4a0d;border-top:1px solid rgba(27,29,30,.22)}
+  .card.solid .foot .badge{color:var(--asphalt)}
+
+  /* the 5-of-icon row */
+  .iconrow{display:flex;gap:14px;margin:6px 0 0;flex-wrap:wrap}
+  .iconrow svg{width:64px;height:64px;flex:0 0 auto}
+
+  /* crosswalk motif band */
+  .xwalk{height:26px;width:100%;
+    background:repeating-linear-gradient(90deg,var(--white) 0 26px,transparent 26px 46px);opacity:.9}
+  .card.solid .xwalk{background:repeating-linear-gradient(90deg,var(--asphalt) 0 26px,transparent 26px 46px);opacity:.85}
+
+  /* bar chart */
+  .bars{margin:26px 0 6px;display:flex;flex-direction:column;gap:20px}
+  .bar-row{display:grid;grid-template-columns:1fr;gap:6px}
+  .bar-lab{display:flex;justify-content:space-between;align-items:baseline;font-size:16px}
+  .bar-lab .name{font-weight:600;color:var(--white)}
+  .bar-lab .rate{font-family:Anton,sans-serif;font-size:22px;color:var(--paint)}
+  .bar-lab .n{color:var(--concrete);font-size:13px;font-weight:500}
+  .track{position:relative;height:18px;background:var(--curb);border-radius:9px;overflow:hidden}
+  .fill{position:absolute;left:0;top:0;bottom:0;background:var(--paint);border-radius:9px}
+  .axis{display:flex;justify-content:space-between;color:var(--concrete);font-size:12px;margin-top:2px}
+
+  /* dot strip */
+  .strip-wrap{margin:30px 0 8px}
+  .strip{position:relative;height:120px;margin:0 8px}
+  .strip .line{position:absolute;left:0;right:0;top:70px;height:2px;background:var(--hairline)}
+  .strip .tick{position:absolute;top:64px;width:2px;height:14px;background:var(--hairline)}
+  .strip .ticklab{position:absolute;top:82px;transform:translateX(-50%);color:var(--concrete);font-size:12px}
+  .dot{position:absolute;top:70px;width:22px;height:22px;border-radius:50%;
+    background:var(--paint);transform:translate(-50%,-50%);opacity:.6;border:2px solid var(--asphalt)}
+  .dot.lo{background:var(--hazard);opacity:1;width:26px;height:26px}
+  .dot.hi{background:var(--white);opacity:1;width:26px;height:26px}
+  .flag{position:absolute;transform:translateX(-50%);text-align:center;width:140px}
+  .flag .v{font-family:Anton,sans-serif;font-size:26px;line-height:1}
+  .flag .t{font-size:12px;color:var(--concrete);margin-top:2px}
+  .flag.lo{top:6px}.flag.lo .v{color:var(--hazard)}
+  .flag.hi{top:6px}.flag.hi .v{color:var(--white)}
+
+  /* stacked outcome bar */
+  .stack{display:flex;height:64px;border-radius:10px;overflow:hidden;margin:26px 0 0;border:1px solid var(--hairline)}
+  .seg{display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--asphalt);font-size:18px}
+  .seg.tk{background:var(--paint)}
+  .seg.rf{background:#6f7479;color:var(--white)}
+  .seg.fa{background:var(--curb);color:var(--white)}
+  .legend{display:flex;flex-direction:column;gap:12px;margin:22px 0 0}
+  .legend .item{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+  .legend .sw{width:16px;height:16px;border-radius:4px;flex:0 0 auto;margin-top:3px}
+  .legend .k{font-weight:700}.legend .d{color:var(--concrete)}
+
+  @media (max-width:680px){
+    .card .pad{padding:34px 26px 18px}.card .foot{padding:14px 26px 22px}
+    .iconrow svg{width:52px;height:52px}
+  }
+</style>
